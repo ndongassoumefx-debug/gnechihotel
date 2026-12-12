@@ -6,6 +6,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>HOTEL GNECHI Management</title>
 <meta name="claude:search" content="Application de gestion d’hôtel : plan des chambres, réservations, caisse, bar et restaurant avec prise de commandes, stock, personnel et rapports. Espaces séparés pour la réception, la direction, le propriétaire et le bar. Comparable à un PMS d’hôtel avec caisse enregistreuse.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#8f1d21">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gnechi">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{--w:#fff;--bg:#f6f3f2;--ink:#2b2326;--mute:#7a6e70;--line:#e6dedc;--r:#8f1d21;--r2:#6d1518;--rl:#f6e4e3;--ok:#2e7d4f;--warn:#d98a1c;--bad:#e2574c;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -1622,5 +1630,12 @@ setInterval(()=>{const n=iso(new Date());if(n!==today&&U&&!$("#modal").classList
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&!U&&$("#lp"))doLogin();if(e.key==="Escape"){closeM();document.getElementById("dlg").classList.remove("on")}});
 if(cloudReady())cloudBoot();else render();
 </script>
+<script>
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});}
+var __ip=null;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();__ip=e;var b=document.getElementById("pwa-install");if(b)b.hidden=false});
+window.addEventListener("appinstalled",function(){__ip=null;var b=document.getElementById("pwa-install");if(b)b.hidden=true});
+function pwaInstall(){if(!__ip)return;__ip.prompt();__ip.userChoice.finally(function(){__ip=null;var b=document.getElementById("pwa-install");if(b)b.hidden=true})}
+</script>
+<button id="pwa-install" hidden onclick="pwaInstall()" style="position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:9999;background:#8f1d21;color:#fff;border:0;border-radius:999px;padding:10px 16px;font-weight:600;box-shadow:0 2px 10px rgba(0,0,0,.35)">Installer l’application</button>
 </body>
 </html>
