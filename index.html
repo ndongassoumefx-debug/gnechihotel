@@ -298,6 +298,7 @@ aside nav .back{color:var(--gold);border:1px solid rgba(217,181,106,.35)!importa
 .syn.sync::before,.syn.dirty::before{background:var(--warn)}
 .syn.off::before{background:#8a8a8a}
 .syn.err::before{background:var(--bad)}
+.pwl{display:block;font-size:12px;color:var(--gold);margin:0 0 6px;text-decoration:underline}
 .cfgl{margin:14px 0 0;text-align:center;font-size:13px}.cfgl a{color:#d9b56a}
 </style>
 </head>
@@ -533,9 +534,57 @@ async function cloudResume(lu){
   try{const g=await sbc().auth.getSession(),netErr=!!g.error&&(g.error.name==="AuthRetryableFetchError"||/fetch|network/i.test(g.error.message||""));if(!(g.data&&g.data.session)&&!netErr&&navigator.onLine!==false){await cloudKick("Votre session a expiré : reconnectez-vous.");return}}catch(e){}
   startPoll();cloudSync()}
 async function cloudLogoutFlush(){if(!CLS.active)return;try{await cloudFlush()}catch(e){}persistPending();cloudStop();try{await sbc().auth.signOut()}catch(e){}try{localStorage.removeItem("gnechi-lastuser")}catch(e){}}
+/* ---------- Comptes d'accès (créés par la Direction via la fonction « admin-users ») ---------- */
+const ACC_ROLES=[["rec","Réception (accueil et réservations)"],["bar","Bar & Restaurant (serveur)"],["own","Propriétaire"]];
+let ACC_LAST=null;
+function accGenPw(){const a="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789",v=new Uint32Array(10);crypto.getRandomValues(v);return Array.from(v,x=>a[x%a.length]).join("")}
+function accGen(){const e=$("#apw");if(e)e.value=accGenPw()}
+function accForm(role){return `<div class="fg"><label>Nom affiché<input id="ane" placeholder="Prénom Nom" autocomplete="off"></label><label>Adresse e-mail<input id="aem" type="email" placeholder="prenom@exemple.com" autocomplete="off"></label>${role?"":`<label>Espace<select id="aro">${ACC_ROLES.map(([k,l])=>`<option value="${k}">${l}</option>`).join("")}</select></label>`}<label>Mot de passe provisoire<input id="apw" autocomplete="off" placeholder="8 caractères minimum"></label></div><p class="row"><button onclick="accGen()">Générer un mot de passe</button><button class="pri" onclick="accCreate('${role||""}')">Créer le compte</button></p><p class="err" id="aerr" role="alert"></p><p class="note">La personne se connecte avec son adresse e-mail et ce mot de passe provisoire, puis peut le changer (« Mon mot de passe »). Chaque commande et facture porte le nom affiché.</p>`}
+function accList(role){return tbl(["E-mail","Nom","Espace","Statut",""],S.users.filter(u=>!role||u.role===role).map(u=>[esc(u.id),esc(u.nom),ROLE[u.role],u.on?"Actif":"Suspendu",u.role==="dir"?"":`<button onclick="accToggle('${u.uid}',${u.on?0:1})">${u.on?"Suspendre":"Réactiver"}</button> <button onclick="accPwd('${u.uid}')">Nouveau mot de passe</button>`]))}
+async function adminCall(body){
+  let r;try{r=await sbc().functions.invoke("admin-users",{body})}catch(e){throw new Error("Serveur injoignable : vérifiez la connexion internet.")}
+  if(!r.error)return r.data;
+  const c=r.error.context,st=c&&c.status;
+  if(st===404)throw new Error("La fonction « admin-users » n’est pas installée sur Supabase (voir le guide, partie G).");
+  let msg="";try{if(c&&c.json){const j=await c.json();msg=(j&&j.error)||""}}catch(e){}
+  if(!msg)msg=st===401?"Session refusée par Supabase : reconnectez-vous ; si cela persiste, désactivez « Verify JWT » pour la fonction admin-users (guide, partie G).":st===403?"Accès refusé : seule la Direction peut gérer les comptes.":"Serveur injoignable : vérifiez la connexion internet.";
+  throw new Error(msg)}
+function accShow(t,email,pw,name){ACC_LAST={email,pw};
+  $("#modal").innerHTML=`<div class="box"><h2>${esc(t)}</h2><p>Communiquez ces informations à <b>${esc(name)}</b>. Notez-les maintenant :</p><p style="font-size:16px;line-height:1.8;margin:8px 0">E-mail : <b>${esc(email)}</b><br>Mot de passe provisoire : <b>${esc(pw)}</b></p><p class="note">La personne pourra changer ce mot de passe avec « Mon mot de passe ». Il ne pourra plus être affiché ensuite : en cas d’oubli, utilisez « Nouveau mot de passe ».</p><p class="row"><button class="pri" onclick="accCopy()">Copier</button><button onclick="ACC_LAST=null;closeM()">Fermer</button></p></div>`;
+  $("#modal").classList.add("on")}
+function accCopy(){if(!ACC_LAST)return;const t="HÔTEL GNECHI\nE-mail : "+ACC_LAST.email+"\nMot de passe provisoire : "+ACC_LAST.pw;
+  (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("Informations copiées."),()=>toast("Copie impossible : notez les informations à la main."))}
+async function accCreate(fixed){const x=$("#aerr"),g=id=>{const e=document.getElementById(id);return e?e.value.trim():""};
+  const name=g("ane"),email=g("aem").toLowerCase(),role=fixed||g("aro"),pw=g("apw");
+  if(!name){x.textContent="Saisissez le nom affiché.";return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){x.textContent="Saisissez une adresse e-mail valide.";return}
+  if(pw.length<8){x.textContent="Le mot de passe provisoire doit faire au moins 8 caractères (bouton « Générer »).";return}
+  x.textContent="Création en cours…";
+  try{await adminCall({action:"create",email,name,role,password:pw})}catch(e){x.textContent=e.message;return}
+  log("Compte créé","","",email+" / "+name+" ("+ROLE[role]+")");save();
+  try{await loadProfiles()}catch(e){}
+  render();accShow("Compte créé",email,pw,name)}
+async function accToggle(uid,active){const u=S.users.find(v=>v.uid===uid);if(!u)return;
+  const go=async()=>{try{await adminCall({action:"setActive",id:uid,active:!!active})}catch(e){toast(e.message);return}
+    log("Compte "+u.id,"",active?"Suspendu":"Actif",active?"Actif":"Suspendu");save();try{await loadProfiles()}catch(e){}render();toast(active?"Compte réactivé.":"Compte suspendu.")};
+  if(active)go();else askConfirm("Suspendre le compte de "+u.nom+" ? Cette personne ne pourra plus se connecter ni voir les données.",go)}
+function accPwd(uid){const u=S.users.find(v=>v.uid===uid);if(!u)return;
+  askConfirm("Créer un nouveau mot de passe provisoire pour "+u.nom+" ? L’ancien ne fonctionnera plus.",async()=>{const pw=accGenPw();
+    try{await adminCall({action:"resetPassword",id:uid,password:pw})}catch(e){toast(e.message);return}
+    log("Nouveau mot de passe","","",u.id);save();accShow("Nouveau mot de passe",u.id,pw,u.nom)})}
+function cloudPwdUI(){$("#modal").innerHTML=`<div class="box"><h2>Mon mot de passe</h2><div class="fg"><label>Nouveau mot de passe<input id="np1" type="password" autocomplete="new-password"></label><label>Confirmer<input id="np2" type="password" autocomplete="new-password"></label></div><p class="err" id="nperr" role="alert"></p><p class="row"><button class="pri" onclick="cloudPwdSave()">Enregistrer</button><button onclick="closeM()">Fermer</button></p><p class="note">8 caractères minimum.</p></div>`;$("#modal").classList.add("on")}
+async function cloudPwdSave(){const a=$("#np1").value,b=$("#np2").value,x=$("#nperr");
+  if(a.length<8){x.textContent="Le mot de passe doit faire au moins 8 caractères.";return}
+  if(a!==b){x.textContent="Les deux mots de passe ne sont pas identiques.";return}
+  x.textContent="Enregistrement…";let r;
+  try{r=await sbc().auth.updateUser({password:a})}catch(e){x.textContent="Connexion impossible : vérifiez internet.";return}
+  if(r.error){const m=r.error.message||"";x.textContent=/different/i.test(m)?"Le nouveau mot de passe doit être différent de l’ancien.":/weak|short|least|character/i.test(m)?"Mot de passe trop faible ou trop court.":"Changement impossible : "+m;return}
+  closeM();toast("Mot de passe modifié.")}
 function cloudCard(t,b){if(!CLS.active)return null;
-  if(t==="Comptes utilisateurs")return card0("Comptes (gérés en ligne)",`<p class="note">Les comptes se créent et se suspendent dans Supabase (Authentication, puis la table « profiles »). Voir le guide de mise en place.</p>`+tbl(["E-mail","Nom","Espace","Statut"],S.users.map(u=>[esc(u.id),esc(u.nom),ROLE[u.role],u.on?"Actif":"Suspendu"])));
-  if(t==="Comptes serveurs (Bar & Restaurant)"||t==="Créer un compte serveur"||t==="Serveurs")return"";
+  if(t==="Comptes utilisateurs")return card0("Créer un compte d’accès",accForm(""))+card0("Comptes d’accès",accList(""));
+  if(t==="Comptes serveurs (Bar & Restaurant)")return"";
+  if(t==="Créer un compte serveur")return card0("Créer un compte serveur",accForm("bar"));
+  if(t==="Serveurs")return card0("Serveurs",accList("bar"));
   return null}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){toast("Sauvegarde impossible : stockage plein ou bloqué. Exportez vos données (Paramètres).")}cloudDirty()};
 let U=null,view="dash",mod=null,per="mois",showAll=false,cart={},pcat="",psp="bar",od="",om="Espèces",curTab=null,remVal=0,remType="pct",remMotif="",offLines={},loyNom="",loyTel="";
@@ -965,7 +1014,7 @@ function render(){
     return `<button aria-current="${k===view}" onclick="go('${k}')">${l}</button>`;
   }).join("");
   const modBadge=mod&&MODULES[U.role]&&MODULES[U.role][mod]?`<span class="chip">${miIc(MODULES[U.role][mod].ico)} ${MODULES[U.role][mod].title}</span>`:"";
-  $("#root").innerHTML=`<div class="app${dash&&(U.role==="dir"||U.role==="own")?" solo":""}"><aside><img class="logo" src="${LOGO2}" alt="HOTEL GNECHI"><nav>${navBtns}</nav><div class="me"><i class="orn"></i>${synHtml()}<div class="mr"><div><b>${esc(U.nom)}</b><span>${ROLE[U.role]}</span></div><div class="tb">${["dir","rec"].includes(U.role)?`<button class="ico" onclick="openSearch()" aria-label="Rechercher" title="Rechercher (Ctrl+K)">${SRCH}</button>`:""}<button class="ico" id="thbtn" onclick="toggleTheme()" aria-label="Changer de thème" title="Thème clair / sombre">${themeIc()}</button><button class="ico" onclick="logout()" aria-label="Se déconnecter">${IC.out}</button></div></div><button onclick="logout()">Se déconnecter</button></div></aside>
+  $("#root").innerHTML=`<div class="app${dash&&(U.role==="dir"||U.role==="own")?" solo":""}"><aside><img class="logo" src="${LOGO2}" alt="HOTEL GNECHI"><nav>${navBtns}</nav><div class="me"><i class="orn"></i>${synHtml()}${CLS.active?`<a href="#" class="pwl" onclick="cloudPwdUI();return false">Mon mot de passe</a>`:""}<div class="mr"><div><b>${esc(U.nom)}</b><span>${ROLE[U.role]}</span></div><div class="tb">${["dir","rec"].includes(U.role)?`<button class="ico" onclick="openSearch()" aria-label="Rechercher" title="Rechercher (Ctrl+K)">${SRCH}</button>`:""}<button class="ico" id="thbtn" onclick="toggleTheme()" aria-label="Changer de thème" title="Thème clair / sombre">${themeIc()}</button><button class="ico" onclick="logout()" aria-label="Se déconnecter">${IC.out}</button></div></div><button onclick="logout()">Se déconnecter</button></div></aside>
   <section class="main"><div class="top ph${dash?" dash":""}"><div class="tt"><small>${ROLE[U.role]}${mod&&MODULES[U.role][mod]?" · "+MODULES[U.role][mod].title:""}</small><h1>${dash?"Bonjour, "+esc(U.nom):title}</h1>${dash?`<p>${bannerMsg()}</p>`:""}</div><div class="tr">${modBadge}${S.demo?'<span class="chip">Données de démonstration</span>':""}<span class="date">${new Date().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</span></div></div>${U.role==="dir"?qaBar():""}<div id="v">${(VIEWS[U.role][view]||VIEWS[U.role].dash)()}</div></section></div>`;
   $("#bg").style.backgroundImage="url("+im+")";
   if((U.role==="rec"||U.role==="dir")&&view==="resa"&&typeof updTot==="function")updTot();if(view==="pf"&&typeof pfTot==="function")pfTot();if(view==="cli"&&typeof cliUpd==="function")cliUpd();
