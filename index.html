@@ -372,7 +372,54 @@ aside nav .back{color:var(--gold);border:1px solid rgba(217,181,106,.35)!importa
   animation:ldSpin .8s linear infinite;
 }
 </style>
-</head>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
+.dh{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;color:#f3f4f6;font:14px/1.45 Inter,system-ui,sans-serif;text-align:left}
+.dh *{box-sizing:border-box}.dh h1,.dh h2,.dh h3,.dh p{margin:0;color:inherit;text-transform:none}
+.dh button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px}.dh button:focus-visible{outline:2px solid #D4AF37;outline-offset:2px}
+.dh svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.dh .gl{background:rgba(24,24,29,.8);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid #2A2A32;border-radius:16px;padding:20px}
+.dh .wrap{width:100%;max-width:1280px;margin:0 auto;padding:0 24px}
+.dh header{position:sticky;top:0;z-index:30;background:rgba(24,24,29,.85);backdrop-filter:blur(12px);border-bottom:1px solid #2A2A32}
+.dh header .wrap{height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.dh .row,.dh .sb{display:flex;align-items:center;gap:12px}.dh .sb{justify-content:space-between}
+.dh .hg{width:40px;height:40px;border-radius:50%;border:1px solid #C81E1E;background:#c81e1e33;color:#E02424;display:grid;place-items:center;font:700 18px 'Playfair Display',serif}
+.dh .nm{font:700 14px 'Playfair Display',serif;letter-spacing:.05em}.dh .gold{color:#D4AF37}.dh .up{text-transform:uppercase;letter-spacing:.1em;font-size:11px}
+.dh .search{flex:1;max-width:440px;background:#0F0F12cc;border:1px solid #2A2A32;border-radius:8px;padding:8px 12px;color:#8b8f99}
+.dh .search kbd{margin-left:auto;font-size:10px;background:#2A2A32;border-radius:4px;padding:1px 6px}
+.dh .pill{font-size:12px;border:1px solid #2A2A32;border-radius:99px;padding:4px 10px}
+.dh details{position:relative}.dh summary{list-style:none;cursor:pointer}.dh summary::-webkit-details-marker{display:none}
+.dh .menu{position:absolute;right:0;top:44px;width:200px;padding:6px;display:grid}.dh .menu button{padding:8px 12px;border-radius:8px}
+.dh main{flex:1;padding-top:24px;padding-bottom:24px;display:grid;gap:24px;align-content:start}
+.dh h1{font:700 30px 'Playfair Display',serif}.dh .mut{color:#9ca3af}.dh .sm{font-size:12px}
+.dh .btn{padding:10px 16px;border-radius:8px;border:1px solid #2A2A32;background:#ffffff0d;font-weight:500}.dh .btn.red{background:#C81E1E;border-color:#C81E1E}
+.dh .g4,.dh .g3,.dh .g5,.dh .g6{display:grid;gap:16px}.dh .g4{grid-template-columns:repeat(4,1fr)}.dh .g3{grid-template-columns:2fr 1fr}.dh .g5{grid-template-columns:repeat(5,1fr)}.dh .g6{grid-template-columns:repeat(3,1fr);gap:10px}
+.dh .big{font-size:30px;font-weight:700;margin-top:8px}.dh .bar{height:6px;background:#2A2A32;border-radius:9px;margin:12px 0 6px;overflow:hidden}.dh .bar i{display:block;height:100%;background:#D4AF37}
+.dh .qk{padding:12px;border-radius:12px;background:#0F0F12b3;border:1px solid #2A2A32}
+.dh .al{padding:10px 12px;border-radius:12px;border:1px solid #2A2A32;background:#ffffff0d;margin-top:10px}.dh .al.bad{background:#c81e1e1a;border-color:#c81e1e4d;color:#fecaca}.dh .al.warn{background:#f59e0b1a;border-color:#f59e0b4d;color:#fde68a}
+.dh .al button{font-size:12px;font-weight:600;background:#ffffff1f;border-radius:6px;padding:4px 10px;color:#fff}
+.dh .g5 button.gl{display:flex;flex-direction:column;align-items:flex-start;gap:6px;transition:.2s}.dh .g5 button.gl:hover{transform:translateY(-3px);border-color:#d4af378c}
+.dh .mi{width:36px;height:36px;border-radius:8px;border:1px solid #c81e1e66;background:#c81e1e33;color:#E02424;display:grid;place-items:center}
+.dh .st{display:grid;grid-template-columns:1fr 1fr;gap:12px 8px;margin-top:auto;padding-top:10px;width:100%;font-size:12px}.dh .st b{display:block}
+.dh footer{border-top:1px solid #2A2A32;padding:16px;text-align:center;font-size:12px;color:#6b7280}
+@media(max-width:1100px){.dh .g4,.dh .g5{grid-template-columns:repeat(2,1fr)}.dh .g3{grid-template-columns:1fr}}
+@media(max-width:640px){.dh .g4,.dh .g5,.dh .g6{grid-template-columns:1fr}.dh .hide{display:none}.dh .wrap{padding-left:12px;padding-right:12px}}
+</style><style>html:root:root:root:root:not([data-theme="light"]){--w:#18181d;--bg:#0f0f12;--ink:#f3f4f6;--mute:#9ca3af;--line:#2a2a32;--r:#c81e1e;--r2:#f87171;--rl:#3a1719;--gold:#d4af37}
+body,button,input,select,textarea{font-family:Inter,system-ui,sans-serif}
+.app:not(.solo){display:block}
+.app:not(.solo)>aside{position:sticky;top:0;z-index:30;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:10px 24px;border:0;border-bottom:1px solid var(--line)}
+.app:not(.solo)>aside .logo{width:48px;margin:0}
+.app:not(.solo)>aside nav{flex:1;flex-direction:row;overflow-x:auto;order:0}
+.app:not(.solo)>aside nav button{white-space:nowrap;border-radius:8px}
+.app:not(.solo)>aside .me{margin:0;display:flex;flex-direction:row;align-items:center;gap:12px}
+.app:not(.solo)>aside .me>.orn,.app:not(.solo)>aside .me>button{display:none}
+.app:not(.solo) .main{max-width:1280px;margin:0 auto;padding:24px}
+.app .card,.app .kpi,.app .top.ph,.app .top.ph.dash,.app .qa{background:color-mix(in srgb,var(--w) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:16px}
+.app .top.ph.dash{min-height:0;color:var(--ink);text-shadow:none;padding:20px 24px}.app .top.ph.dash::before{display:none}
+.app .top.ph.dash .date{color:var(--mute)}.app .top.ph small{color:var(--gold)}
+.app .top.ph h1,.app .card h2{font-family:'Playfair Display',Georgia,serif}
+.app .main button:not(.ico){border-radius:8px}.app input,.app select,.app textarea{border-radius:8px}
+@media(max-width:700px){.app:not(.solo)>aside{padding:8px 12px}.app:not(.solo)>aside nav{flex:1 1 100%;order:3}.app:not(.solo) .main{padding:12px}}
+</style></head>
 <body>
 <div id="loader" role="status" aria-live="polite" aria-label="Chargement">
   <div class="ld-wrap">
@@ -1081,10 +1128,57 @@ function viewTitle(){
   }
   const nav=NAV[U.role]||[];const hit=nav.find(n=>n[0]===view);return hit?hit[1]:"Tableau de bord";
 }
+/* ---------- Accueil Direction (maquette) ---------- */
+function dirHome(){
+  const I=p=>ic(p),go2=(m,v)=>`goMod('${m}');go('${v}')`;
+  const pr=S.res.filter(r=>r.st==="En séjour"),R=S.rooms.length,tx=Math.round(pr.length/Math.max(1,R)*100),yd=add(today,-1);
+  const arr=S.res.filter(r=>r.st==="Confirmée"&&r.s===today).length,dep=pr.filter(r=>r.e===today).length,late=pr.filter(r=>r.e<today).length;
+  const caH=d=>sum(S.pay.filter(p=>p.d===d&&p.k==="Hébergement"),p=>p.amt),caR=d=>sum(S.ord.filter(o=>o.d===d&&o.st!=="annulée"),o=>o.t);
+  const trend=(a,b)=>b?`<p class="sm" style="color:${a>=b?"#10B981":"#F59E0B"};margin-top:8px">${a>=b?"▲ +":"▼ "}${Math.round((a-b)/b*100)}% vs hier</p>`:`<p class="sm mut" style="margin-top:8px">Pas de recette hier</p>`;
+  const money=v=>`<div class="big">${F(v).replace("FCFA",'<small class="gold" style="font-size:14px">FCFA</small>')}</div>`;
+  const low=S.menu.filter(m=>m[3]==="bar"&&(+m[4]||0)<=(+m[5]||0)).length,pend=(S.pendingRem||[]).filter(p=>p.st==="pending").length+S.ord.filter(o=>o.st==="demande_annulation").length;
+  const al=[];
+  if(!S.cash.open)al.push(["bad","La caisse est fermée","Ouvrir",go2("hotel","caisse")]);
+  if(low)al.push(["warn",low+" boisson(s) sous le seuil de stock","Voir",go2("bar","stock")]);
+  if(pend)al.push(["warn",pend+" demande(s) à valider","Voir",go2("bar","rem")]);
+  if(bkOld())al.push(["","Sauvegarde conseillée","Exporter",go2("param","param")]);
+  const P={plus:'<path d="M5 12h14M12 5v14"/>',cash:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/>',print:'<path d="M6 9V2h12v7M6 18H4v-7h16v7h-2M6 14h12v8H6z"/>',file:'<path d="M14 2H6v20h12V6zM9 13h6M9 17h6"/>',shop:'<path d="M3 9l1-5h16l1 5M4 9v11h16V9M9 20v-6h6v6"/>',wallet:'<path d="M3 6h16v4M3 6v14h18V10H3"/>',ok:'<circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/>',users:'<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6"/>',list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>'};
+  const col=(l,v)=>/En retard/.test(l)&&+v?"#E02424":/Stock bas|Rappels/.test(l)&&+v?"#F59E0B":/Bénéfice|Marge/.test(l)?"#10B981":/Taux|Paie/.test(l)?"#D4AF37":"#fff";
+  const cards=Object.entries(MODULES[U.role]).map(([k,m])=>`<button class="gl" onclick="goMod('${k}')"><span class="mi">${miIc(m.ico)}</span><b style="font-size:16px">${esc(m.title)}</b><span class="mut" style="font-size:11px">${esc(m.desc)}</span><span class="st">${modStats(k).rows.map(([l,v])=>`<span><span class="mut">${esc(l)}</span><b style="color:${col(l,v)}">${v}</b></span>`).join("")}</span></button>`).join("");
+  const q=[["file","Proforma",go2("hotel","pf")],["shop","Point de vente",go2("bar","resto")],["wallet","Caisse",go2("hotel","caisse")],["ok","Validations bar",go2("bar","rem")],["users","Présences",go2("staff","pres")],["list","Rapport service",go2("bar","svc")]];
+  const own=U.role==="own";let q2=q,acts=null,k2=null;
+  if(own){
+    const c=calc(),mk=today.slice(0,7),mo=d=>d.slice(0,7)===mk,rh=sm(c.rev,mo),rr=sm(c.resto,mo);
+    const dm2=sum(S.exp.filter(e=>e.st==="Validée"&&mo(e.d)),e=>e.a),wait=S.exp.filter(e=>e.st==="En attente").length;
+    const treso=sum(S.pay,p=>p.amt)-sum(S.exp.filter(e=>e.st==="Validée"),e=>e.a);
+    const month=(t,v,s)=>`<div class="gl"><p class="up mut">${t}</p>${money(v)}<p class="sm mut" style="margin-top:8px">${s}</p></div>`;
+    k2=month("CA hébergement",rh,"Ce mois")+month("CA restaurant",rr,"Ce mois")+month("Résultat estimatif",rh+rr-dm2,"Dépenses : "+F(dm2))+month("Trésorerie estimée",treso,wait+" dépense(s) à valider");
+    q2=[["wallet","Contrôle financier",go2("hotel","fin")],["list","Rapports",go2("hotel","rap")],["users","Paramètres & comptes",go2("param","param")],["file","Journal",go2("param","audit")]];
+    acts=`<button class="btn red" onclick="${go2("hotel","fin")}">${I(P.wallet)} Contrôle financier</button><button class="btn" onclick="${go2("hotel","rap")}">${I(P.list)} Rapports</button>`;
+    al.length=0;if(wait)al.push(["warn",wait+" dépense(s) à valider","Voir",go2("hotel","fin")]);if(bkOld())al.push(["","Sauvegarde conseillée","Exporter",go2("param","param")]);
+  }
+  return `<div class="dh" style="background:linear-gradient(rgba(15,15,18,.9),rgba(15,15,18,.97)),url(${IMG.aer}) center/cover fixed">
+  <header><div class="wrap"><div class="row"><div class="hg">HG</div><div class="hide"><div class="nm">HÔTEL GNECHI</div><div class="up gold">${ROLE[U.role]}</div></div></div>
+  ${own?"":`<button class="search" onclick="openSearch()">${SRCH}<span class="hide">Rechercher client, chambre, facture... (Ctrl+K)</span><kbd>⌘K</kbd></button>`}
+  <div class="row"><div class="hide">${synHtml()}</div><details><summary class="row"><span class="hg" style="width:32px;height:32px;font-size:13px;border-color:#D4AF37;color:#D4AF37;background:#d4af3733">${esc(String(U.nom).charAt(0))}</span><span class="hide"><b class="sm">${esc(U.nom)}</b><br><span class="mut" style="font-size:10px">${ROLE[U.role]}</span></span> ▾</summary><div class="menu gl" style="padding:6px">${CLS.active?`<button onclick="cloudPwdUI()">Mon mot de passe</button>`:""}<button onclick="${go2("param","param")}">Paramètres</button><button style="color:#f87171" onclick="logout()">Déconnexion</button></div></details></div></div></header>
+  <main class="wrap">
+  <section class="gl sb" style="flex-wrap:wrap"><div><p class="up gold">Tableau de bord</p><h1>Bonjour, ${esc(U.nom)} 👋</h1><p class="mut">Voici l'activité de l'hôtel et du restaurant — <span style="color:#e5e7eb">${new Date().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</span>${S.demo?" · Données de démonstration":""}</p></div>
+  <div class="row" style="flex-wrap:wrap">${acts||`<button class="btn red" onclick="qa('resa')">${I(P.plus)} Nouvelle réservation</button><button class="btn" onclick="qaPay()">${I(P.cash)} Encaisser</button><button class="btn" onclick="qaPrint()">${I(P.print)} Imprimer</button>`}</div></section>
+  <section class="g4">${k2||`
+  <div class="gl"><p class="up mut">Occupation</p><div class="big">${pr.length} <small class="mut" style="font-size:14px">/ ${R} chambres</small></div><div class="bar"><i style="width:${tx}%"></i></div><p class="sm mut">Taux d'occupation : <b class="gold">${tx}%</b></p></div>
+  <div class="gl"><p class="up mut">CA Hébergement</p>${money(caH(today))}${trend(caH(today),caH(yd))}</div>
+  <div class="gl"><p class="up mut">CA Restaurant</p>${money(caR(today))}${trend(caR(today),caR(yd))}</div>
+  <div class="gl"><p class="up mut">Mouvements du jour</p><div class="row" style="gap:48px"><div><div class="big">${arr}</div><span class="sm mut">Arrivées</span></div><div><div class="big">${dep}</div><span class="sm mut">Départs</span></div></div>${late?`<p class="sm" style="color:#F59E0B">⚠ ${late} départ(s) en retard</p>`:""}</div>`}</section>
+  <section class="g3"><div class="gl"><div class="sb" style="margin-bottom:16px"><h2 class="up">⚡ Actions rapides</h2><span class="sm mut">Cockpit du jour</span></div><div class="g6">${q2.map(([i,l,a])=>`<button class="qk" onclick="${a}"><span class="gold">${I(P[i])}</span>${l}</button>`).join("")}</div></div>
+  <div class="gl"><div class="sb"><h2 class="up">🔔 Alertes</h2><span class="pill">${al.length}</span></div>${al.map(([c,x,b,a])=>`<div class="al sb ${c}"><span>${esc(x)}</span><button onclick="${a}">${b}</button></div>`).join("")||'<p class="al">Aucune alerte pour le moment</p>'}</div></section>
+  <section><div class="sb" style="margin-bottom:16px"><h2 class="gold" style="font:700 16px 'Playfair Display',serif">Espaces de gestion</h2><button class="sm mut" onclick="mod=null;view='overview';render()">Tout afficher →</button></div><div class="g5">${cards}</div></section>
+  </main><footer>Hôtel Gnechi · Interface ${ROLE[U.role]} · Tous droits réservés © 2026 · Une solution AFRICA PROTECH</footer></div>`;
+}
 function render(){
   if(!U)return login();
   if((U.role==="dir"||U.role==="own")&&view==="dash")mod=null;
   const nav=currentNav(),title=viewTitle(),dash=view==="dash"&&!mod;
+  if((U.role==="dir"||U.role==="own")&&dash){$("#root").innerHTML=dirHome();return}
   const idx=Math.max(0,nav.findIndex(n=>n[0]===view));
   const im=IMG[dash?{rec:"fac",dir:"aer",own:"riv",bar:"cas"}[U.role]:["cas","aer","fac","riv"][idx%4]];
   const navBtns=nav.map(([k,l])=>{
