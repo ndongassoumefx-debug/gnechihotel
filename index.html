@@ -1908,6 +1908,16 @@ function ptnNew(){const n=ptnGet("pn_n").toUpperCase().replace(/[^A-ZÀ-Ü0-9 &-
 /* Au départ d’un agent, la facture suit les nuits réellement passées */
 {const old=closeStay;closeStay=id=>{const r=S.res.find(x=>x.id===id);if(r.org)r.e=today>r.s?today:add(r.s,1);old(id)}}
 if(U)render();
+/* ---------- Valeur financière du stock des boissons (m[7] = prix d’achat unitaire) ---------- */
+function setCost(i,v){if(!isDir())return;const m=S.menu[i],old=m[7]||0;m[7]=Math.max(0,+v||0);log("Prix d’achat "+m[0],m[7],old,m[7]);save();render()}
+function stockVal(){const L=S.menu.map((m,i)=>({m,i,q:Math.max(0,+m[4]||0),pv:+m[2]||0,pa:+m[7]||0})).filter(x=>x.m[3]==="bar"),ok=L.filter(x=>x.pa>0);
+  return{L,vente:sum(L,x=>x.q*x.pv),achat:sum(ok,x=>x.q*x.pa),marge:sum(ok,x=>x.q*(x.pv-x.pa)),sans:L.filter(x=>x.q>0&&!x.pa).length}}
+function stockCard(){const v=stockVal();
+  const tot=(t,n)=>`<p class="tot"><span>${t}</span><strong>${F(n)}</strong></p>`;
+  return card("Valeur du stock",tot("Au prix d’achat (argent immobilisé)",v.achat)+tot("Au prix de vente (recette attendue)",v.vente)+tot("Marge attendue",v.marge)+(v.sans?`<p class="err">${v.sans} boisson(s) en stock sans prix d’achat : la valeur d’achat et la marge sont incomplètes.</p>`:"")+
+  tbl(["Boisson","Quantité","Prix d’achat unitaire","Prix de vente","Valeur d’achat","Valeur de vente"],v.L.map(x=>[esc(x.m[0]),x.q,`<input type="number" min="0" value="${x.pa||""}" placeholder="À saisir" aria-label="Prix d’achat de ${esc(x.m[0])}" style="max-width:110px" onchange="setCost(${x.i},this.value)">`,F(x.pv),x.pa?F(x.q*x.pa):"—",F(x.q*x.pv)]),[1,3,4,5]))}
+{const old=VIEWS.dir.stock;VIEWS.dir.stock=()=>stockCard()+old()}
+if(U)render();
 </script>
 </body>
 </html>
