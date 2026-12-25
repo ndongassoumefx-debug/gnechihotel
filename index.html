@@ -2007,7 +2007,7 @@ function charts(){
   <div class="cr"><h3>Modes de paiement par activité</h3>${stack(uniq(pay,"m").map(m=>[m,K.map(k=>add_(pay,p=>(p.m||"Autre")===m&&(p.k||"Autre")===k,"amt"))]),K)}</div>
   <div class="cr"><h3>Principales dépenses par mois</h3>${cats.length?cols(ML,cats.map(c=>byM(exp.filter(e=>(e.c||"Autre")===c),"a")),cats,["#16283a","#00d89a","#ffc107","#ff3d1f"]):"<p>Aucune dépense validée</p>"}</div></div>`}
 const old=render;
-render=()=>{old();const v=document.getElementById("v");if(U&&v&&(U.role==="dir"||U.role==="own")&&(view==="fin"||view==="rap"))v.insertAdjacentHTML("afterbegin",charts())};
+render=()=>{old();const v=document.getElementById("v");if(U&&v&&(U.role==="dir"||U.role==="own")&&["fn","fin","rap"].includes(view))v.insertAdjacentHTML("afterbegin",charts())};
 if(U)render();
 })();
 </script>
